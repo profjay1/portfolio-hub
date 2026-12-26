@@ -61,7 +61,7 @@ awk -F= '$1 == "HUB_JWT_SECRET" { print length(substr($0, index($0, "=") + 1)) }
 
 ## 4. Rotate a value
 Containers read the environment when they are created. `docker compose restart` keeps the old values; recreate the
-service with the same `docker compose up -d` the deploy uses.
+service with the same `docker compose up -d` the deploy uses (`deploy.md`).
 
 - **`HUB_JWT_SECRET`:** edit the file, then recreate the backend. Every existing session becomes invalid, so the admin
   signs in again.
